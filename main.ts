@@ -23,12 +23,13 @@ const FILLED = 1;
 const EMPTY = 2;
 
 // Per-puzzle work caps, counted in line solves (deterministic). Sized by cells so
-// the whole set stays well inside the 60 s wall budget; see BUILD-DONE.md for
-// measured times. A puzzle that exhausts its cap falls back to its best grid.
+// the whole set stays near a third of the 60 s wall budget even on a slow
+// machine: the failing big puzzles do not solve at any cap up to 600k solves
+// (tested), so a larger cap only buys timeout risk, not points. A puzzle that
+// exhausts its cap falls back to its best grid.
 function solveCap(cells) {
   if (cells <= 900) return 20000;
-  if (cells <= 2500) return 40000;
-  return 60000;
+  return 30000;
 }
 
 function parseClue(line) {
